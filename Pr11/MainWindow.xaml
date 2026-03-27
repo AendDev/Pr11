@@ -1,0 +1,59 @@
+﻿<Window x:Class="TaskManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaskManager"
+        mc:Ignorable="d"
+        Title="Менеджер задач" Height="469" Width="635">
+    <Window.Resources>
+        <local:TaskStatusConverter x:Key="TaskStatusConverter"/>
+        <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+
+        <Style TargetType="TextBox" x:Key="WaterMarkedTextBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid>
+                            <TextBlock Text="Введите новую задачу..." Foreground="Gray" Margin="5,0,0,0"
+                                       Visibility="{Binding Text.IsEmpty, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Менеджер задач" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox x:Name="TaskTextBox" Width="300" Margin="0,0,10,0" Style="{StaticResource WaterMarkedTextBox}"/>
+            <Button x:Name="AddTaskButton" Content="Добавить задачу" Width="120" Click="AddTaskButton_Click"/>
+        </StackPanel>
+
+        <ListBox x:Name="TaskListBox" Grid.Row="2" Margin="0,0,0,10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding TaskName}" TextDecorations="{Binding IsCompleted, Converter={StaticResource TaskStatusConverter}}"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="DeleteTaskButton" Content="Удалить задачу" Width="120" Margin="0,0,10,0" Click="DeleteTaskButton_Click"/>
+            <Button x:Name="ClearAllButton" Content="Очистить всё" Width="120" Margin="0,0,10,0" Click="ClearAllButton_Click"/>
+            <Button x:Name="MarkCompletedButton" Content="Отметить выполненной" Width="150" Margin="0,0,10,0" Click="MarkCompletedButton_Click"/>
+            <Button x:Name="SortTasksButton" Content="Сортировать" Width="120" Click="SortTasksButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
